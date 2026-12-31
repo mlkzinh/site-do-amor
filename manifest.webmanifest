@@ -1,0 +1,18 @@
+{
+  "name": "Nosso cantinho",
+  "short_name": "Nosso cantinho",
+  "start_url": "/site-do-amor/",
+  "scope": "/site-do-amor/",
+  "display": "standalone",
+  "background_color": "#f8f4ef",
+  "theme_color": "#f8f4ef",
+  "description": "Um sonho construído a dois.",
+  "icons": [
+    {
+      "src": "/site-do-amor/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
