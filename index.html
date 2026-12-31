@@ -134,7 +134,7 @@ function enterApp(result){token=result.token;username=result.username;actor=resu
 $('loginForm').onsubmit=async ev=>{ev.preventDefault();const btn=$('loginSubmit');btn.disabled=true;btn.textContent='Verificando…';$('loginError').textContent='';try{const d=await rpc('couple_login',{p_username:$('loginName').value,p_password:$('loginPassword').value});if(!d?.ok)throw new Error(d?.message||'Nome ou senha incorretos.');enterApp(d)}catch(e){$('loginError').textContent='Nome ou senha incorretos.'}finally{btn.disabled=false;btn.textContent='Entrar no nosso cantinho'}};
 async function logout(callServer=true){if(poller)clearInterval(poller);if(callServer&&token){try{await rpc('couple_logout',{p_token:token})}catch(e){}}token='';username='';actor='';mine.clear();localStorage.removeItem('nc-session-token');$('app').hidden=true;$('loginScreen').hidden=false;$('loginPassword').value='';$('loginName').value='fernanda';$('loginError').textContent='';$('loginPassword').focus()}
 $('logoutBtn').onclick=()=>logout(true);
-(async()=>{const saved=localStorage.getItem('nc-session-token');if(!saved)return;try{const d=await rpc('read_my_progress',{p_token:saved});if(!d?.ok)throw new Error('expired');enterApp({token:saved,username: 'fernanda',actor:'eu'});mine=new Set(valid(d.my_values));render(d.couple_total)}catch(e){localStorage.removeItem('nc-session-token')}})();
+(async()=>{const saved=localStorage.getItem('nc-session-token');if(!saved)return;try{const d=await rpc('read_my_progress',{p_token:saved});if(!d?.ok)throw new Error('expired');enterApp({token:saved,username:d.username,actor:d.actor});mine=new Set(valid(d.my_values));render(d.couple_total)}catch(e){localStorage.removeItem('nc-session-token')}})();
 </script>
 </div>
 </body></html>
