@@ -10,6 +10,7 @@ header{padding:42px 20px 25px;text-align:center}header .eyebrow{font-size:11px;l
 main{max-width:1180px;margin:auto;padding:0 18px 60px}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 26px}.stat,.person{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.stat{padding:17px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}.stat strong{display:block;font-size:clamp(19px,3vw,27px);margin-top:7px;font-weight:600}.people{display:grid;grid-template-columns:1fr 1fr;gap:18px}.person{padding:20px;min-width:0}.person h2{font-family:Georgia,serif;font-weight:500;font-size:25px;margin:0}.sub{color:var(--muted);font-size:13px;margin:5px 0 17px}.progressline{height:7px;border-radius:9px;background:#eee9e4;overflow:hidden}.progressline span{display:block;height:100%;width:0;transition:width .2s}.owner .progressline span{background:var(--owner)}.partner .progressline span{background:var(--partner)}.meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:9px 0 17px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.cell{border:1px solid #eadfe3;background:#fff9fb;border-radius:8px;min-height:48px;padding:6px 2px;color:#73515d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;font-size:11px;transition:transform .12s,background .12s,border-color .12s}.cell b{font-size:10px;font-weight:600}.cell:active{transform:scale(.95)}.owner .cell.selected{background:var(--owner);border-color:#bd6e89;color:white;box-shadow:0 0 0 2px #d98ca633,0 4px 12px #b66e8833;transform:translateY(-1px)}.partner .cell{border-color:#dce8e1;background:#f8fcf9;color:#50695e}.partner .cell.selected{background:var(--partner);border-color:#668b78;color:white;box-shadow:0 0 0 2px #8da99b55,0 4px 12px #52736533;transform:translateY(-1px)}.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:white;border-radius:30px;padding:10px 15px;color:var(--ink);cursor:pointer}.status{font-size:12px;color:var(--muted)}.connection{display:flex;justify-content:center;gap:8px;align-items:center;margin:16px auto 0;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%;background:#c9a66b}.dot.on{background:#6aab85}
 .sound-toggle{border:1px solid var(--line);background:#fff;border-radius:30px;padding:7px 11px;color:var(--ink);font:600 11px inherit;cursor:pointer;touch-action:manipulation;transition:background .25s,border-color .25s,transform .25s}
 .sound-toggle:active{transform:scale(.96)}
+.push-toggle{border:1px solid #d7c4a7;background:#f8f1e7;color:#755c3e;border-radius:30px;padding:7px 11px;font:600 11px inherit;cursor:pointer;touch-action:manipulation;transition:background .25s,border-color .25s,transform .25s}.push-toggle:active{transform:scale(.96)}
 .sound-toggle[aria-pressed="false"]{color:var(--muted);background:#f4f1ed}.modal{position:fixed;inset:0;background:#28231f88;display:none;place-items:center;padding:18px;z-index:5}.modal.show{display:grid}.dialog{background:white;border-radius:20px;padding:25px;width:min(420px,100%);box-shadow:0 20px 70px #0003}.dialog h3{font:25px Georgia;margin:0 0 8px}.dialog p{color:var(--muted);font-size:14px;line-height:1.5}.dialog input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:10px 0}.dialog button{width:100%;padding:13px;border:0;border-radius:10px;background:#4d5d53;color:white;font:inherit;cursor:pointer}
 .tabs{position:relative;z-index:3;display:flex;gap:8px;padding:6px;background:#eee9e4;border-radius:16px;margin:8px 0 20px;max-width:460px;isolation:isolate}
 .tab{position:relative;z-index:1;flex:1;min-height:46px;border:0;border-radius:12px;padding:13px 16px;background:transparent;color:#756e68;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,box-shadow .15s}
@@ -99,6 +100,7 @@ html{scroll-behavior:smooth}
 
 .ranking-wrap{max-width:900px;margin:0 auto 26px}.ranking-intro{color:var(--muted);font-size:13px;margin:0 0 17px}.ranking-list{display:grid;gap:13px}.rank-card{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:15px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px 20px;box-shadow:var(--shadow)}.rank-card.first{border:2px solid #d6ad4c;background:linear-gradient(115deg,#fff9e8,#fff 68%);box-shadow:0 12px 32px #b58a2826;transform:scale(1.015)}.rank-medal{font-size:31px;text-align:center}.rank-position{font:600 11px system-ui;color:var(--muted);text-align:center;margin-top:2px}.rank-name{font:500 23px Georgia,serif}.rank-total{font-size:12px;color:var(--muted);margin-top:4px}.rank-remaining{text-align:right}.rank-remaining strong{display:block;font-size:19px}.rank-remaining small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.rank-bar{height:6px;background:#eee9e4;border-radius:8px;overflow:hidden;margin-top:12px}.rank-bar span{display:block;height:100%;background:#b7a18a}.rank-card.first .rank-bar span{background:#d5a62e}.rank-card.second .rank-bar span{background:#9ba4ae}.rank-status{font-size:11px;color:#668b78;margin-top:6px}@media(max-width:520px){.rank-card{grid-template-columns:45px minmax(0,1fr);padding:14px;gap:10px}.rank-remaining{grid-column:2;text-align:left}.rank-name{font-size:21px}.rank-remaining strong{font-size:17px}}
 </style>
+<link rel="manifest" href="/site-do-amor/manifest.webmanifest"><meta name="theme-color" content="#f8f4ef"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nosso cantinho"><link rel="apple-touch-icon" href="/site-do-amor/icon.svg">
 </head>
 <body>
 <section id="loginScreen" class="login-screen">
@@ -119,7 +121,7 @@ html{scroll-behavior:smooth}
   </div>
 </section>
 <div id="app" hidden>
-<header><div class="eyebrow">um sonho construído a dois</div><h1>Nosso cantinho</h1><p>Cada quadradinho é um passo mais perto do nosso apê.</p><div class="connection"><span class="dot" id="dot"></span><span id="connectionText">Conectando...</span><button type="button" id="soundToggle" class="sound-toggle" aria-pressed="true" aria-label="Desativar efeitos sonoros">🔊 Sons ligados</button></div></header>
+<header><div class="eyebrow">um sonho construído a dois</div><h1>Nosso cantinho</h1><p>Cada quadradinho é um passo mais perto do nosso apê.</p><div class="connection"><span class="dot" id="dot"></span><span id="connectionText">Conectando...</span><button type="button" id="soundToggle" class="sound-toggle" aria-pressed="true" aria-label="Desativar efeitos sonoros">🔊 Sons ligados</button><button type="button" id="pushToggle" class="push-toggle">♡ Ativar push</button></div></header>
 <main>
 <section class="summary">
 <div class="stat"><small>Já guardei</small><strong id="sumMine">R$ 0</strong></div>
@@ -153,6 +155,37 @@ let token='',username='',actor='',mine=new Set(),busy=false,feedBusy=false,feedC
 const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 function valid(arr){return Array.isArray(arr)?arr.filter(n=>Number.isInteger(n)&&n>=1&&n<=597):[]}
 async function rpc(name,args){const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+name,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify(args)});const data=await r.json().catch(()=>null);if(!r.ok)throw new Error(data?.message||data?.details||'Não foi possível concluir.');return data}
+
+const PUSH_URL=SUPABASE_URL+'/functions/v1/web-push';
+async function pushRequest(body){const r=await fetch(PUSH_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({...body,token})});const d=await r.json().catch(()=>({}));if(!r.ok||!d.ok)throw new Error(d.message||'Não foi possível configurar o push.');return d}
+function base64ToBytes(value){const pad='='.repeat((4-value.length%4)%4);const raw=atob((value+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(raw,c=>c.charCodeAt(0))}
+async function pushSupport(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+async function enablePush(){
+ const btn=$('pushToggle');if(!token)return;
+ if(!await pushSupport()){showToast('Este navegador não oferece suporte a notificações push.');return}
+ const ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua),standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(ios&&!standalone){showToast('No iPhone: adicione o site à Tela de Início e abra pelo ícone antes de ativar o push.');return}
+ btn.disabled=true;const original=btn.textContent;btn.textContent='Preparando…';
+ try{
+  let permission=Notification.permission;
+  if(permission!=='granted')permission=await Notification.requestPermission();
+  if(permission!=='granted')throw new Error('Permissão de notificações não concedida.');
+  const registration=await navigator.serviceWorker.register('/site-do-amor/sw.js',{scope:'/site-do-amor/'});
+  await navigator.serviceWorker.ready;
+  const keyResponse=await fetch(PUSH_URL,{headers:{'apikey':SUPABASE_KEY}});
+  const keyData=await keyResponse.json();if(!keyResponse.ok||!keyData.publicKey)throw new Error('Não foi possível obter a chave de notificações.');
+  let subscription=await registration.pushManager.getSubscription();
+  if(!subscription)subscription=await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64ToBytes(keyData.publicKey)});
+  await pushRequest({action:'subscribe',subscription:subscription.toJSON()});
+  btn.textContent='↗ Enviar push teste';
+  const sent=await pushRequest({action:'test'});
+  if(sent.sent>0)showToast('Push de teste enviado! Confira a tela de notificações. ♡');
+  else showToast('Este aparelho foi inscrito, mas ainda não recebeu confirmação de entrega.');
+ }catch(e){showToast(e.message||'Não foi possível ativar as notificações.');if(Notification.permission==='granted')btn.textContent='♡ Tentar ativar novamente'}
+ finally{btn.disabled=false;if(btn.textContent==='Preparando…')btn.textContent=original}
+}
+$('pushToggle').addEventListener('click',enablePush);
+
 function showToast(message){$('toast').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 let soundEnabled=localStorage.getItem('nc-sounds')!=='off',audioContext=null;
 function syncSoundButton(){const b=$('soundToggle');if(!b)return;b.textContent=soundEnabled?'🔊 Sons ligados':'🔇 Sons desligados';b.setAttribute('aria-pressed',String(soundEnabled));b.setAttribute('aria-label',soundEnabled?'Desativar efeitos sonoros':'Ativar efeitos sonoros')}
