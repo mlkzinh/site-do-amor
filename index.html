@@ -64,6 +64,33 @@ main{max-width:1180px;margin:auto;padding:0 18px 60px}.summary{display:grid;grid
 .login-submit:disabled{opacity:.6}.login-error{min-height:18px;margin:8px 0 0;color:#b44d61;font-size:12px;text-align:center}
 .login-foot{font-size:11px;color:var(--muted);margin-top:22px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#393632;color:white;padding:12px 17px;border-radius:30px;font-size:13px;transition:.2s;z-index:10;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+/* Microinterações: movimentos discretos, fluidos e respeitando o dispositivo */
+:root{--ease-smooth:cubic-bezier(.22,1,.36,1);--ease-soft:cubic-bezier(.4,0,.2,1)}
+html{scroll-behavior:smooth}
+.stat,.person,.feed,.rank-card,.login-card{transition:transform .38s var(--ease-smooth),box-shadow .38s var(--ease-smooth),border-color .3s var(--ease-soft)}
+.stat:hover,.person:hover,.feed:hover{box-shadow:0 16px 42px #44372b12}
+.tab{transition:background .28s var(--ease-smooth),color .28s var(--ease-smooth),box-shadow .32s var(--ease-smooth),transform .28s var(--ease-smooth)}
+.tab:active,.btn:active,.feed-btn:active,.login-submit:active{transform:scale(.97)}
+.btn,.feed-btn,.login-submit,.comment-form button,.identity button,.text-action{transition:transform .25s var(--ease-smooth),background .25s var(--ease-soft),box-shadow .25s var(--ease-soft),opacity .25s var(--ease-soft)}
+.btn:hover,.comment-form button:hover,.identity button:hover{box-shadow:0 5px 16px #44372b12;transform:translateY(-1px)}
+.feed-btn:hover,.login-submit:hover{box-shadow:0 7px 18px #394b4030;transform:translateY(-1px)}
+.cell{transition:transform .24s var(--ease-smooth),background .28s var(--ease-soft),border-color .28s var(--ease-soft),box-shadow .28s var(--ease-soft),color .28s var(--ease-soft)}
+.rank-card{transition:transform .38s var(--ease-smooth),box-shadow .38s var(--ease-smooth)}
+.rank-card:not(.first):hover{transform:translateY(-3px);box-shadow:0 16px 34px #44372b12}
+.rank-card.first{transition:transform .38s var(--ease-smooth),box-shadow .38s var(--ease-smooth)}
+.rank-card.first:hover{transform:scale(1.025) translateY(-2px)}
+.rank-bar span,.progressline span{transition:width .8s var(--ease-smooth)}
+.post{animation:softRise .48s var(--ease-smooth) both}
+.post:nth-child(2){animation-delay:.045s}.post:nth-child(3){animation-delay:.09s}.post:nth-child(4){animation-delay:.135s}
+.login-card{animation:softRise .7s var(--ease-smooth) both}
+.login-mark{animation:gentlePop .65s .12s var(--ease-smooth) both}
+.tab-panel.is-entering{opacity:0;transform:translateY(12px) scale(.995);filter:blur(2px)}
+.tab-panel.is-leaving{opacity:0;transform:translateY(-7px) scale(.995);filter:blur(1px);pointer-events:none}
+.tab-panel{transition:opacity .28s var(--ease-soft),transform .38s var(--ease-smooth),filter .28s var(--ease-soft)}
+@keyframes softRise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes gentlePop{from{opacity:0;transform:scale(.82) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@media(hover:none){.stat:hover,.person:hover,.feed:hover,.rank-card:hover,.rank-card.first:hover{transform:none;box-shadow:var(--shadow)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 [hidden]{display:none!important}
 @media(max-width:520px){.login-card{padding:29px 22px}.login-screen{padding:18px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -130,7 +157,10 @@ function render(){const own=[...mine].reduce((s,n)=>s+(sequence[n-1]||0),0);$('s
 async function pull(){if(!token||busy)return;try{const d=await rpc('read_my_progress',{p_token:token});if(!d?.ok)throw new Error('Sessão inválida');const next=new Set(valid(d.my_values));if(JSON.stringify([...next].sort((a,b)=>a-b))!==JSON.stringify([...mine].sort((a,b)=>a-b))){mine=next;render()}else{render()}$('dot').classList.add('on');$('connectionText').textContent='Sincronização ativa'}catch(e){$('dot').classList.remove('on');$('connectionText').textContent='Conexão interrompida';if(/sessão/i.test(e.message))logout(false)}}
 let debounce;async function toggle(n){if(busy)return;mine.has(n)?mine.delete(n):mine.add(n);render();clearTimeout(debounce);$('saveStatus').textContent='Salvando na nuvem…';debounce=setTimeout(push,250)}
 async function push(){if(!token)return;busy=true;try{const d=await rpc('save_my_progress',{p_token:token,p_values:[...mine].sort((a,b)=>a-b)});if(!d?.ok)throw new Error('Não foi possível salvar');$('saveStatus').textContent='Tudo salvo e sincronizado';await pull()}catch(e){$('saveStatus').textContent='Falha ao salvar. Toque novamente para tentar.';showToast(e.message)}finally{busy=false}}
-function showTab(which){const isFeed=which==='feed',isRanking=which==='ranking';$('feedSection').hidden=!isFeed;$('rankingPanel').hidden=!isRanking;$('goalsPanel').hidden=isFeed||isRanking;[['tabGoals',!isFeed&&!isRanking],['tabFeed',isFeed],['tabRanking',isRanking]].forEach(([id,active])=>{$(id).classList.toggle('active',active);$(id).setAttribute('aria-selected',String(active))});if(isFeed)refreshFeed();if(isRanking)refreshRanking();window.scrollTo({top:0,behavior:'smooth'})}
+let panelSwitchTimer=null,panelSwitchVersion=0;
+function showTab(which){const isFeed=which==='feed',isRanking=which==='ranking';const target=isFeed?$('feedSection'):isRanking?$('rankingPanel'):$('goalsPanel');const panels=[$('feedSection'),$('rankingPanel'),$('goalsPanel')];const current=panels.find(panel=>!panel.hidden);clearTimeout(panelSwitchTimer);const version=++panelSwitchVersion;
+if(current!==target){if(current)current.classList.add('is-leaving');target.hidden=false;target.classList.add('is-entering');requestAnimationFrame(()=>{if(version===panelSwitchVersion)target.classList.remove('is-entering')});panelSwitchTimer=setTimeout(()=>{if(version!==panelSwitchVersion)return;if(current){current.hidden=true;current.classList.remove('is-leaving')}target.classList.remove('is-entering')},390)}
+[['tabGoals',!isFeed&&!isRanking],['tabFeed',isFeed],['tabRanking',isRanking]].forEach(([id,active])=>{$(id).classList.toggle('active',active);$(id).setAttribute('aria-selected',String(active))});if(isFeed)refreshFeed();if(isRanking)refreshRanking();window.scrollTo({top:0,behavior:'smooth'})}
 $('mainTabs').addEventListener('click',ev=>{const tab=ev.target.closest('button[role="tab"]');if(!tab||!$('mainTabs').contains(tab))return;const destination={tabGoals:'goals',tabFeed:'feed',tabRanking:'ranking'}[tab.id];if(destination)showTab(destination)});
 let rankingBusy=false,rankingCache='';
 async function refreshRanking(){if(!token||rankingBusy)return;rankingBusy=true;try{const d=await rpc('get_couple_ranking',{p_token:token});if(!d?.ok||!Array.isArray(d.ranking))throw new Error('Ranking indisponível');const sig=JSON.stringify(d.ranking);if(sig!==rankingCache){rankingCache=sig;renderRanking(d.ranking)}}catch(e){$('rankingList').textContent='Não foi possível atualizar o ranking.'}finally{rankingBusy=false}}
